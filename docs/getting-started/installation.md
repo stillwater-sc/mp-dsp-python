@@ -1,7 +1,4 @@
----
-title: "Installation"
-description: "How to build the mpdsp extension module and install it in development mode"
----
+# Installation
 
 `mp-dsp-python` is the Python integration layer for the
 [mixed-precision DSP](https://github.com/stillwater-sc/mp-dsp) C++ library,
@@ -69,4 +66,4 @@ dashboard dependencies: `plot`, `notebook`, `dashboard`, `dev`, and `all`.
 
 ## Next steps
 
-The [Quick Start](/mp-dsp-python/getting-started/quick-start/) introduces the `dtype` dispatch and walks through the Python API.
+The [Quick Start](quick-start.md) introduces the `dtype` dispatch and walks through the Python API.

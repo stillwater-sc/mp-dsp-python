@@ -1,7 +1,4 @@
----
-title: Jupyter Notebooks
-description: The mpdsp Jupyter notebooks, rendered with their outputs on GitHub
----
+# Jupyter Notebooks
 
 The notebooks under
 [`notebooks/`](https://github.com/stillwater-sc/mp-dsp-python/tree/main/notebooks)
