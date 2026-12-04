@@ -5,6 +5,8 @@ Python integration layer for the
 C++ library, providing nanobind bindings, matplotlib visualizations,
 and Jupyter notebooks for the full DSP domain.
 
+**Documentation:** https://stillwater-sc.github.io/mp-dsp-python/
+
 ## Why
 
 The [mixed-precision DSP](https://github.com/stillwater-sc/mp-dsp)
@@ -303,13 +305,17 @@ mp-dsp-python/
 │   ├── test_io.py                  # WAV/PGM/PPM/BMP round-trips
 │   ├── test_scripts.py             # CSV-plotting script smoke tests
 │   └── test_version.py             # version lockstep check
-├── docs/
+├── docs/                           # Docs-site content (synced into docs-site/)
+│   ├── site/index.mdx              # Docs-site home page
+│   ├── getting-started/            # Installation, Quick Start
+│   ├── guides/notebooks.md
 │   ├── api_reference.md
 │   ├── dashboard.md
 │   ├── decimals_of_accuracy.md     # Precision-profile tutorial (+ img/)
 │   ├── publishing.md
 │   ├── gap_analysis_2026-08-01.md  # Pre-roadmap coverage snapshot
 │   └── gap_analysis_2026-08-02.md  # Post-roadmap coverage snapshot
+├── docs-site/                      # Astro/Starlight site, generated from docs/ by sync-content.mjs
 └── README.md
 ```
 
