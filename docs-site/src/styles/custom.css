@@ -1,0 +1,19 @@
+/* Custom styles for mp-dsp-python docs */
+
+:root {
+  --sl-color-accent-low: #132a47;
+  --sl-color-accent: #3b78c4;
+  --sl-color-accent-high: #bcd4f0;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #bcd4f0;
+  --sl-color-accent: #2b5f9e;
+  --sl-color-accent-high: #132a47;
+}
+
+/* Keep images inside the content column on narrow screens. */
+.sl-markdown-content img {
+  max-width: 100%;
+  height: auto;
+}

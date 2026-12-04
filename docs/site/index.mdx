@@ -1,0 +1,100 @@
+---
+title: mp-dsp-python — Mixed-Precision DSP for Python
+description: Python integration layer for the mixed-precision DSP C++ library, providing nanobind bindings, matplotlib visualizations, and Jupyter notebooks for the full DSP domain.
+template: splash
+# Copied verbatim to the site root, so the global editLink would point at docs/index.mdx.
+editUrl: https://github.com/stillwater-sc/mp-dsp-python/edit/main/docs/site/index.mdx
+hero:
+  tagline: >
+    C++ does the mixed-precision math across the full DSP domain; Python
+    orchestrates experiments and presents results. The entire sw::dsp library
+    is accessible from a single import mpdsp statement.
+  actions:
+    - text: Get Started
+      link: /mp-dsp-python/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: API reference
+      link: /mp-dsp-python/api-reference/
+      icon: open-book
+    - text: View on GitHub
+      link: https://github.com/stillwater-sc/mp-dsp-python
+      icon: external
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="Full DSP domain coverage" icon="puzzle">
+    Signals, windows, quantization, IIR/FIR filtering, spectral analysis,
+    spectrum analysis, acquisition, multirate, signal conditioning, estimation
+    (Kalman/LMS/RLS), image processing and numerical analysis, from the
+    [mp-dsp](https://stillwater-sc.github.io/mp-dsp/) C++ library.
+  </Card>
+  <Card title="Mixed-precision type dispatch" icon="setting">
+    Every processing function that operates on data accepts a `dtype`
+    parameter selecting the arithmetic configuration. Python never sees C++
+    template types: it passes a string key and gets back `float64` NumPy
+    arrays.
+  </Card>
+  <Card title="Visualization toolkit" icon="seti:image">
+    matplotlib helpers tailored to mixed-precision DSP research: responses
+    overlaid across arithmetic types, SQNR heatmaps, pole-zero diagrams,
+    spectrograms and precision-cost frontiers.
+  </Card>
+  <Card title="Interactive filter designer" icon="laptop">
+    A Streamlit dashboard with every IIR family, live magnitude/phase plots,
+    pole-zero diagrams and a side-by-side mixed-precision comparison.
+  </Card>
+</CardGrid>
+
+## A first look
+
+```python
+import mpdsp
+
+signal = mpdsp.sine(length=2000, frequency=440, sample_rate=44100)
+
+# IIR filtering with mixed precision
+filt = mpdsp.butterworth_lowpass(order=4, sample_rate=44100, cutoff=1000)
+ref    = filt.process(signal, dtype="reference")      # double/double/double
+posit  = filt.process(signal, dtype="posit_full")      # double/posit<32,2>/posit<16,1>
+print(f"SQNR: {mpdsp.sqnr_db(ref, posit):.1f} dB")
+
+# Analysis
+margin = filt.stability_margin()
+poles = filt.poles()
+```
+
+## Explore
+
+<CardGrid>
+  <LinkCard
+    title="Getting started"
+    description="Build the extension module, the pre-instantiated arithmetic configurations, and a tour of the Python API."
+    href="/mp-dsp-python/getting-started/"
+  />
+  <LinkCard
+    title="API reference"
+    description="Every public name in the mpdsp package, grouped by subsystem, with signatures and one-line descriptions."
+    href="/mp-dsp-python/api-reference/"
+  />
+  <LinkCard
+    title="Interactive filter designer"
+    description="Install and launch the Streamlit dashboard, a tour of its tabs, and how to read the mixed-precision comparison."
+    href="/mp-dsp-python/dashboard/"
+  />
+  <LinkCard
+    title="Jupyter notebooks"
+    description="IIR precision, FIR and windows, conditioning, estimation, image processing, sensor noise and numerical analysis."
+    href="https://github.com/stillwater-sc/mp-dsp-python/tree/main/notebooks"
+  />
+</CardGrid>
+
+## The C++ library
+
+mp-dsp-python is the Python integration layer for
+[mp-dsp](https://github.com/stillwater-sc/mp-dsp), a C++20 header-only DSP
+library parameterized on arithmetic type for mixed-precision research. Its
+design documents, educational guides and module documentation are on the
+[mp-dsp documentation site](https://stillwater-sc.github.io/mp-dsp/).
