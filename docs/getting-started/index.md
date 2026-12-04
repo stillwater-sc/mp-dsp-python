@@ -66,9 +66,13 @@ dashboard dependencies: `plot`, `notebook`, `dashboard`, `dev`, and `all`.
 
 ## Mixed-precision type dispatch
 
-Every processing function that operates on data accepts a `dtype` parameter
-selecting the arithmetic configuration. Python never sees C++ template types —
-it passes a string key and gets back `float64` NumPy arrays.
+The mixed-precision entry points (filters, spectral primitives, image
+processing, quantization, conditioning, estimation) accept a `dtype` parameter
+selecting the arithmetic configuration. Helpers outside a mixed-precision
+datapath, such as the signal generators and `add_noise`, do not; the
+[API reference](../api_reference.md) gives each function's signature. Python
+never sees C++ template types — it passes a string key and gets back
+`float64` NumPy arrays.
 
 ```python
 # Same API, different arithmetic — IIR/FIR filters
@@ -102,8 +106,11 @@ kf = mpdsp.KalmanFilter(2, 1, dtype="cf24")
 | `fpga_fixed` | double | fixpnt<32,24> | fixpnt<16,12> | FPGA fixed-point datapath |
 
 A posit taxonomy grid adds single-type `posit<N, es>` configs for
-N ∈ {8, 16, 32} and es ∈ {0, 1, 2} (`posit_8_0` … `posit_32_2`), where all
-three scalars use the same posit type. Query the live set at runtime with
+N ∈ {8, 16, 32} and es ∈ {0, 1, 2} (`posit_8_0` … `posit_32_2`), where the
+scalars use the same posit type. For the classical IIR filters the
+coefficients are still designed and held in `double` (see below), so
+`filt.process(signal, dtype="posit_8_2")` quantizes state and samples, not
+coefficients. Query the live set at runtime with
 `mpdsp.available_dtypes()`, and the sample-scalar bit width of a config with
 `mpdsp.bits_of(dtype)`. The [API reference](../api_reference.md) lists them
 all.
@@ -111,6 +118,11 @@ all.
 Coefficients are designed in `double` by default — design-time precision is
 what keeps an IIR cascade well-conditioned (see the
 [educational guide](https://github.com/stillwater-sc/mp-dsp/blob/main/docs/topics/mixed-precision-iir-filter-design.md)).
+The classical IIR families (Butterworth, Chebyshev, Bessel, Legendre,
+Elliptic) design in `double` unconditionally; `dtype=` on those filters
+selects the *processing* path only. To measure what storing an
+already-designed cascade in a type costs, use
+`IIRFilter.pole_displacement(dtype)`.
 For algorithms that don't have a design/runtime split (FFT, convolution,
 Kalman), all three scalars use the target configuration.
 
@@ -156,9 +168,12 @@ print(f"  Worst sensitivity: {filt.worst_case_sensitivity():.4f}")
 ## Quick start: CSV plotting (no build required)
 
 The plotting scripts work immediately with CSV output from the C++ precision
-sweep, without building any nanobind module:
+sweep, without building any nanobind module. They need pandas, matplotlib
+and seaborn (the heatmap script imports seaborn):
 
 ```bash
+pip install pandas matplotlib seaborn
+
 # In the mixed-precision DSP repo:
 cd build && ./applications/mp_comparison/iir_precision_sweep /tmp/csv_output
 
