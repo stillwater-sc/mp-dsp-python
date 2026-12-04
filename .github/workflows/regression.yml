@@ -20,7 +20,10 @@ jobs:
       matrix:
         include:
           # Test across Python versions
-          - os: ubuntu-latest
+          # 3.9 is pinned to ubuntu-24.04: ubuntu-latest is Ubuntu 26.04, for which
+          # actions/setup-python has no 3.9 build. pyproject.toml still declares
+          # requires-python >= 3.9, so the floor keeps its own job.
+          - os: ubuntu-24.04
             python: "3.9"
           - os: ubuntu-latest
             python: "3.10"
