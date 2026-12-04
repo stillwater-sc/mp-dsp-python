@@ -289,9 +289,7 @@ mp-dsp-python/
 │   ├── test_io.py                  # WAV/PGM/PPM/BMP round-trips
 │   ├── test_scripts.py             # CSV-plotting script smoke tests
 │   └── test_version.py             # version lockstep check
-├── docs/                           # Content of the docs site
-│   ├── site/index.mdx              # Docs-site home page
-│   ├── getting-started/index.md
+├── docs/
 │   ├── api_reference.md
 │   ├── dashboard.md
 │   ├── publishing.md

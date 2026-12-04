@@ -1,0 +1,94 @@
+---
+title: Mixed-Precision DSP for Python
+description: Python integration layer for the mixed-precision DSP C++ library, providing nanobind bindings, matplotlib visualizations, and Jupyter notebooks for the full DSP domain
+template: splash
+hero:
+  tagline: "C++ does the mixed-precision math across the full DSP domain; Python orchestrates experiments and presents results."
+  actions:
+    - text: Get Started
+      link: /mp-dsp-python/getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/stillwater-sc/mp-dsp-python
+      icon: external
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Why
+
+The [mixed-precision DSP](https://stillwater-sc.github.io/mp-dsp/) library is a
+C++20 header-only DSP library covering signals, windows, quantization, IIR/FIR
+filtering, spectral analysis, signal conditioning, estimation (Kalman/LMS/RLS),
+image processing, and numerical analysis — all parameterized on arithmetic type
+for mixed-precision research.
+
+DSP researchers work in Python. Jupyter notebooks, matplotlib, SciPy, and NumPy
+are the standard tools for prototyping, analysis, and publication-quality
+visualization. This repository bridges the gap: **C++ does the mixed-precision
+math across the full DSP domain; Python orchestrates experiments and presents
+results.**
+
+Without this layer, every mixed-precision experiment requires writing a C++
+application, exporting CSV, and hand-crafting plotting scripts. With
+`mp-dsp-python`, the entire `sw::dsp` library is accessible from a single
+`import mpdsp` statement.
+
+```python
+import mpdsp
+
+signal = mpdsp.sine(length=2000, frequency=440, sample_rate=44100)
+
+# IIR filtering with mixed precision
+filt = mpdsp.butterworth_lowpass(order=4, sample_rate=44100, cutoff=1000)
+ref    = filt.process(signal, dtype="reference")      # double/double/double
+posit  = filt.process(signal, dtype="posit_full")      # double/posit<32,2>/posit<16,1>
+print(f"SQNR: {mpdsp.sqnr_db(ref, posit):.1f} dB")
+
+# Analysis
+margin = filt.stability_margin()
+poles = filt.poles()
+```
+
+<CardGrid>
+  <Card title="Full DSP Domain Coverage" icon="puzzle">
+    Signals, windows, quantization, IIR/FIR filtering, spectral and spectrum analysis, acquisition, multirate, conditioning, estimation, image processing, and numerical analysis.
+  </Card>
+  <Card title="Mixed-Precision Type Dispatch" icon="setting">
+    Mixed-precision entry points take a `dtype` string selecting the arithmetic configuration and return `float64` NumPy arrays.
+  </Card>
+  <Card title="Visualization Toolkit" icon="seti:image">
+    matplotlib helpers for responses across arithmetic types, SQNR heatmaps, pole-zero diagrams, spectrograms, and precision-cost frontiers.
+  </Card>
+  <Card title="Interactive Filter Designer" icon="laptop">
+    A Streamlit dashboard with every IIR family and a side-by-side mixed-precision comparison.
+  </Card>
+</CardGrid>
+
+## Package at a Glance
+
+| Module | Python API (examples) |
+|--------|-----------------------|
+| **signals** | `mpdsp.sine()`, `mpdsp.chirp()`, `mpdsp.white_noise()`, `mpdsp.upsample()` |
+| **windows** | `mpdsp.hamming()`, `mpdsp.kaiser()`, `mpdsp.dolph_chebyshev()`, `mpdsp.flat_top()` |
+| **quantization** | `mpdsp.adc()`, `mpdsp.sqnr_db()`, `mpdsp.TPDFDither()`, `mpdsp.FirstOrderNoiseShaper()` |
+| **filter/iir** | `mpdsp.butterworth_lowpass()`, `mpdsp.elliptic_bandpass()`, `mpdsp.rbj_lowshelf()`, `IIRFilter.from_coefficients()` |
+| **filter/fir** | `mpdsp.fir_lowpass()`, `mpdsp.remez()`, `mpdsp.filtfilt()`, `mpdsp.OverlapAddConvolver()` |
+| **spectral** | `mpdsp.fft()`, `mpdsp.psd()`, `mpdsp.welch()`, `mpdsp.spectrogram()`, `mpdsp.freqz()` |
+| **spectrum** | `mpdsp.RealtimeSpectrum()`, `mpdsp.RBWFilter()`, `mpdsp.SweptLO()`, `mpdsp.find_peaks()` |
+| **acquisition** | `mpdsp.NCO()`, `mpdsp.CICDecimator()`, `mpdsp.DDC()`, `mpdsp.DecimationChain()` |
+| **multirate** | `mpdsp.Channelizer()`, `mpdsp.FractionalDelay()` |
+| **conditioning** | `mpdsp.PeakEnvelope()`, `mpdsp.Compressor()`, `mpdsp.AGC()`, `mpdsp.RationalResampler()` |
+| **estimation** | `mpdsp.KalmanFilter()`, `mpdsp.UnscentedKalmanFilter()`, `mpdsp.LMSFilter()`, `mpdsp.RLSFilter()` |
+| **image** | `mpdsp.convolve2d()`, `mpdsp.gaussian_blur()`, `mpdsp.canny()`, `mpdsp.dilate()` |
+| **instrument** | `mpdsp.peak_to_peak()`, `mpdsp.rise_time()`, `mpdsp.TriggerRingBuffer()` |
+| **analysis** | `filt.stability_margin()`, `filt.condition_number()`, `mpdsp.coefficient_sensitivity()` |
+| **math** | `mpdsp.evaluate_polynomial()`, `mpdsp.solve_quadratic()`, `mpdsp.RootFinder()` |
+| **transfer_function** | `mpdsp.butterworth_prototype()`, `mpdsp.apply_bilinear()`, `mpdsp.sweep_bode()` |
+| **types** | `mpdsp.TransferFunction()`, `mpdsp.BiquadCoefficients()`, `mpdsp.project_onto()` |
+| **io** | `mpdsp.read_wav()`, `mpdsp.write_pgm()`, `mpdsp.read_bmp()`, `mpdsp.load_sweep()` |
+
+The [API reference](/mp-dsp-python/api/reference/) lists every public name.
+The algorithms, design documents, and educational guides behind these bindings
+are on the [mp-dsp documentation site](https://stillwater-sc.github.io/mp-dsp/).
